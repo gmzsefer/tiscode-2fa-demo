@@ -11,6 +11,8 @@
     .guide summary { font-weight: 600; cursor: pointer; }
     .guide ol { padding-left: 20px; margin: 8px 0 0; }
     .guide li { margin-bottom: 4px; }
+    .form.demo button { margin-top: 10px !important; }
+    .hint { font-size: 13px; color: #6b7280; margin: 8px 0 0; }
   </style>
 </head>
 <body>
@@ -26,6 +28,10 @@
       </label>
       <button type="submit">Log in</button>
     </form>
+    <form method="post" action="/demo" class="form demo">
+      <button type="submit" class="btn secondary">Try the demo without an account</button>
+    </form>
+    <p class="center hint">No TISCODE app? Choose <b>OTP code</b> or <b>Authenticator app</b> on the next screen.</p>
     <p class="center">No account yet? <a href="/register">Create one</a></p>
     <details class="guide" open>
       <summary>How to try the demo</summary>

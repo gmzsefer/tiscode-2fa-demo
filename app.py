@@ -497,6 +497,15 @@ def login():
     bind_user(email)
     return redirect(back or "/choose")
 
+# "Try the demo" button: log in with the shared demo account in one click,
+# so visitors can see the second-factor step without creating an account.
+@app.route("/demo", methods=["POST"])
+def demo_login():
+    session.clear()
+    session.update(logged_in=True, lab=False, user=EMAIL.lower())
+    bind_user(EMAIL.lower())
+    return redirect("/choose")
+
 def send_verification(email, token):
     link = f"{request.host_url}verify?t={token}"
     text = (f"Welcome to the TISCODE 2FA demo!\n\nConfirm your account by opening this link:\n{link}\n\n"
