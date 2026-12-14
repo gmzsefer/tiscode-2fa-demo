@@ -722,7 +722,11 @@ def playing_page():
                 .replace("PHONE_NAMES", json.dumps(ALL_MODE_PHONES))
                 .replace("❌ Phone didn't react (log as failed)",
                          "❌ Phone didn't react (log as failed)" if lab()
-                         else "❌ Not recognised — choose another method"))
+                         else "❌ Not recognised — choose another method")
+                .replace('<div id="acks"></div>', '<div id="acks"></div>' if lab() else
+                         '<div id="acks"></div><p style="font-size:13px;color:#6b7280">The login is confirmed by the '
+                         'TISCODE app on a phone near this computer. Without the app nothing will happen here: '
+                         'use <b>choose another method</b> below.</p>'))
 
 # Shorten a sound: keep the OM, cut the infocore after `dur` seconds
 @app.route("/cut/<name>/<dur>")
