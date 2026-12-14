@@ -13,6 +13,12 @@
     .guide li { margin-bottom: 4px; }
     .form.demo button { margin-top: 10px !important; }
     .hint { font-size: 13px; color: #6b7280; margin: 8px 0 0; }
+    body { padding: 32px 0; box-sizing: border-box; }
+    .about { line-height: 1.5; }
+    .about p { margin: 8px 0; color: #374151 !important; }
+    .about h3 { font-size: 14px; margin: 14px 0 4px; }
+    .about ul { padding-left: 20px; margin: 6px 0 0; }
+    .about li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -33,6 +39,28 @@
     </form>
     <p class="center hint">No TISCODE app? Choose <b>OTP code</b> or <b>Authenticator app</b> on the next screen.</p>
     <p class="center">No account yet? <a href="/register">Create one</a></p>
+    <details class="guide about" open>
+      <summary>About this project</summary>
+      <p><b>TISCODE</b> is a sound-based second authentication factor. After the password step, the website plays a short AI-generated audio code. The TISCODE app on the user's phone recognizes the code and confirms the login, so no code has to be read or typed. Because the code is transmitted acoustically, authentication succeeds only when the phone is physically close to the computer.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>The user signs in with e-mail and password.</li>
+        <li>The browser plays a short TISCODE audio clip.</li>
+        <li>The phone recognizes the clip and sends a confirmation to the server.</li>
+        <li>The login completes.</li>
+      </ol>
+      <h3>Evaluation</h3>
+      <p>The prototype was tested on three smartphones and compared with an authenticator app (TOTP) and an e-mail one-time code.</p>
+      <ul>
+        <li>With 5-second clips, mid-range phones recognized <b>90–94%</b> of codes on the first attempt, with a median login time of about <b>15&nbsp;s</b>.</li>
+        <li>Recognition dropped with shorter clips; 1-second clips were not recognized.</li>
+        <li>Authenticator apps were faster (median 7.4&nbsp;s) but less consistent (4.4–24.9&nbsp;s), while TISCODE login times stayed within 11.6–19.8&nbsp;s.</li>
+        <li>A security analysis showed that overlapping attacker sounds lead to login hijacking rather than denial of service.</li>
+      </ul>
+      <h3>Research context</h3>
+      <p>Developed by Gamze Sefer during an Erasmus+ research internship at the University of Padova (Sep–Nov 2026). This work contributes to the paper <i>“Zero-Touch Architecture for Two-Factor Authentication Using AI-Generated Sounds”</i>, submitted to AINA 2027.</p>
+      <p>Source code and full results: <a href="https://github.com/gmzsefer/tiscode-2fa-demo">github.com/gmzsefer/tiscode-2fa-demo</a></p>
+    </details>
     <details class="guide" open>
       <summary>How to try the demo</summary>
       <ol>
